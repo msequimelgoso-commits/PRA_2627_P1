@@ -1,0 +1,57 @@
+#include <iostream>
+#include <stdexcept>
+#include "Rectangle.h"
+
+int main() {
+    Rectangle r1;
+    std::cout << "r1 = " << r1 << std::endl;
+    std::cout << "r1.area() => " << r1.area() << "; r1.perimeter() => " << r1.perimeter()
+              << std::endl;
+
+    Point2D vs[4] = {
+        Point2D(-1, 1),
+        Point2D(1, 1),
+        Point2D(1, -1),
+        Point2D(-1, -1)
+    };
+    Rectangle r2("green", vs);
+    std::cout << "r2 = " << r2 << std::endl;
+    std::cout << "r2.area() => " << r2.area() << "; r2.perimeter() => " << r2.perimeter()
+              << std::endl;
+    std::cout << std::endl;
+
+    std::cout << "r1.get_vertex(0) => " << r1.get_vertex(0) << "; r1[0] => " << r1[0] << std::endl;
+    std::cout << "r1.get_vertex(3) => " << r1.get_vertex(3) << "; r1[3] => " << r1[3] << std::endl;
+    std::cout << std::endl;
+
+    r2.translate(10, 10);
+    std::cout << "r2.translate(10,10) =>" << std::endl;
+    std::cout << "    r2 = " << r2 << std::endl;
+    std::cout << std::endl;
+
+    Point2D bad[4] = {
+        Point2D(0, 0),
+        Point2D(1, 0),
+        Point2D(1, 3),
+        Point2D(0, 1)
+    };
+    try {
+        r2.set_vertices(bad);
+        std::cout << "r2.set_vertices(...) => no exception!" << std::endl;
+    } catch (const std::invalid_argument &e) {
+        std::cout << "r2.set_vertices(...) => std::invalid_argument: " << e.what() << std::endl;
+    }
+    std::cout << std::endl;
+
+    std::cout << "Rectangle r3 = r1; Aleshores..." << std::endl;
+    Rectangle r3 = r1;
+    std::cout << "r1 = " << r1 << std::endl;
+    std::cout << "r3 = " << r3 << std::endl;
+
+    r3.translate(100, 100);
+    std::cout << "r3.translate(100, 100); Aleshores..." << std::endl;
+    std::cout << "r1 = " << r1 << std::endl;
+    std::cout << "r3 = " << r3 << std::endl;
+
+    return 0;
+}
